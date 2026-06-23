@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm nang Lớp học AI trực tuyến - Dành cho Dược sĩ Hưu trí</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .chart-container { position: relative; width: 100%; max-width: 400px; margin: auto; height: 300px; }
+        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.5); }
+        .warning-stripes { background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(239, 68, 68, 0.05) 10px, rgba(239, 68, 68, 0.05) 20px); }
+        .browser-mockup { border-top: 24px solid #e2e8f0; border-radius: 8px; position: relative; }
+        .browser-mockup::before { content: ''; position: absolute; top: -16px; left: 10px; width: 8px; height: 8px; background: #ff5f56; border-radius: 50%; box-shadow: 16px 0 0 #ffbd2e, 32px 0 0 #27c93f; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-teal-200 selection:text-teal-900 text-lg">
+
+    <nav class="sticky top-0 z-50 glass-panel border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-teal-500 to-teal-700 rounded-xl flex items-center justify-center text-white font-bold shadow-lg">AI</div>
+                <span class="font-extrabold text-xl tracking-tight text-slate-900 hidden sm:block">CẨM NANG <span class="text-teal-600 font-medium">HƯU TRÍ 2026</span></span>
+            </div>
+            <div class="hidden lg:flex gap-8 text-base font-semibold text-slate-600">
+                <a href="#equipment" class="hover:text-teal-600 transition">Thiết bị Chuẩn bị</a>
+                <a href="#safety" class="hover:text-rose-600 transition">An toàn & Ảo giác</a>
+                <a href="#schedule" class="hover:text-teal-600 transition">4 Tiện ích Cốt lõi</a>
+                <a href="#starter-kit" class="px-4 py-2 bg-teal-600 text-white rounded-full hover:bg-teal-700 shadow-md shadow-teal-500/30 transition">Bắt đầu ngay</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-20 px-4 max-w-7xl mx-auto text-center relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-teal-50 rounded-full blur-3xl -z-10"></div>
+        <span class="inline-block px-4 py-1.5 rounded-full bg-teal-100 text-teal-800 text-sm font-bold uppercase tracking-widest mb-6">Chương trình Đặc biệt</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 mb-8 tracking-tight leading-tight">
+            Cẩm nang Lớp học AI trực tuyến <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-emerald-500">Dành cho Dược sĩ Hưu trí</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto mb-16 font-medium leading-relaxed">
+            Công nghệ không phân biệt tuổi tác. AI giống như một <b>"người trợ lý mẫn cán"</b>, giúp cô chú cập nhật y văn, chăm sóc sức khỏe gia đình và đúc kết kinh nghiệm cả đời một cách vô cùng nhàn nhã.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center bg-white p-10 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-100 text-left">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-100 rounded-lg text-slate-600 text-sm font-bold uppercase mb-6">Tư duy cởi mở</div>
+                <h3 class="text-3xl font-extrabold mb-4 text-slate-900">Quy tắc 20/80 cho người lớn tuổi</h3>
+                <p class="text-slate-600 mb-8 text-xl leading-relaxed">
+                    Nhiều cô chú e ngại mình không rành máy tính sẽ không học được. Thực tế, máy móc chỉ đóng góp 20%. 80% thành công đến từ <b>kinh nghiệm lâm sàng dày dặn</b> của cô chú để biết cách "hỏi" và "kiểm chứng" AI.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex-1 p-5 bg-gradient-to-br from-teal-50 to-emerald-50 rounded-2xl border border-teal-100 relative overflow-hidden">
+                        <div class="absolute -right-4 -bottom-4 text-6xl opacity-10">🧠</div>
+                        <span class="block text-teal-700 font-extrabold text-4xl mb-1">80%</span>
+                        <span class="text-base font-semibold text-teal-900">Kinh nghiệm nghề nghiệp & Phương pháp</span>
+                    </div>
+                    <div class="flex-1 p-5 bg-slate-50 rounded-2xl border border-slate-200 relative overflow-hidden">
+                        <div class="absolute -right-4 -bottom-4 text-6xl opacity-10">📱</div>
+                        <span class="block text-slate-400 font-extrabold text-4xl mb-1">20%</span>
+                        <span class="text-base font-semibold text-slate-600">Thiết bị (Điện thoại/iPad)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="mindsetChart"></canvas>
+            </div>
+        </div>
+    </header>
+
+    <section id="equipment" class="py-20 bg-white px-4 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Thiết bị & Công cụ cần chuẩn bị</h2>
+                <p class="text-slate-500 mt-4 text-xl">Chỉ cần những thiết bị thân thuộc hàng ngày, không cần mua sắm máy tính đắt tiền.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                
+                <div class="md:col-span-5 bg-slate-50 p-8 rounded-[2rem] border border-slate-200 hover:border-teal-300 transition-colors">
+                    <div class="w-14 h-14 bg-white text-slate-700 rounded-2xl flex items-center justify-center mb-6 text-3xl shadow-sm border border-slate-100">📱</div>
+                    <h3 class="font-bold text-2xl mb-4 text-slate-900">1. Phần cứng thiết yếu</h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <span class="text-teal-500 mt-1 shrink-0 text-2xl">📲</span> 
+                            <p class="text-slate-700 text-lg"><b>Điện thoại thông minh (Smartphone):</b> Cài ứng dụng ChatGPT để "nói chuyện" trực tiếp (tránh mỏi mắt gõ phím) và dùng camera để chụp kết quả xét nghiệm.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="text-teal-500 mt-1 shrink-0 text-2xl">🖥️</span> 
+                            <p class="text-slate-700 text-lg"><b>Máy tính bảng (iPad) hoặc Laptop:</b> Màn hình lớn giúp cô chú đọc tài liệu, xem video bài giảng dễ dàng và thoải mái cho mắt.</p>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="text-teal-500 mt-1 shrink-0 text-2xl">🎧</span> 
+                            <p class="text-slate-700 text-lg"><b>Tai nghe (Nên có):</b> Giúp nghe bài giảng rõ hơn và trao đổi bằng giọng nói với AI không bị ồn.</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-7 bg-teal-50 p-8 rounded-[2rem] border border-teal-100 hover:border-teal-300 transition-colors">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-teal-600 text-white rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-teal-500/30">🤖</div>
+                        <span class="px-4 py-1.5 bg-white rounded-full text-sm font-bold text-teal-700 border border-teal-100">3 Công cụ Dễ dùng</span>
+                    </div>
+                    <h3 class="font-bold text-2xl mb-4 text-slate-900">2. Bộ 3 AI Trợ thủ</h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-white p-5 rounded-xl border border-teal-100/50">
+                            <div class="font-bold text-slate-800 text-lg mb-1">ChatGPT</div>
+                            <div class="text-base text-slate-600">Trợ lý đa năng. Đặc biệt xuất sắc ở tính năng <b>Trò chuyện bằng giọng nói</b>.</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-teal-100/50">
+                            <div class="font-bold text-slate-800 text-lg mb-1">Gemini</div>
+                            <div class="text-base text-slate-600">Sản phẩm của Google, tìm kiếm tin tức y tế mới nhất tiếng Việt rất tốt.</div>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border border-teal-100/50 sm:col-span-2">
+                            <div class="font-bold text-slate-800 text-lg mb-1">NotebookLM</div>
+                            <div class="text-base text-slate-600">Tải cả cuốn sách hoặc Dược thư lên, nó sẽ đọc và tóm tắt giùm cô chú.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minor Tools Row -->
+                <div class="md:col-span-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm text-center">
+                    <div class="text-4xl mb-3">📁</div>
+                    <h3 class="font-bold text-xl mb-2 text-slate-800">3. Lưu trữ đơn giản</h3>
+                    <p class="text-base text-slate-600">Dùng Google Drive để lưu. Tạo 2 thư mục: <b>Tài liệu Sức khỏe</b> và <b>Kỷ niệm/Hồi ký</b>.</p>
+                </div>
+                <div class="md:col-span-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm text-center">
+                    <div class="text-4xl mb-3">📝</div>
+                    <h3 class="font-bold text-xl mb-2 text-slate-800">4. Sổ tay ghi chép</h3>
+                    <p class="text-base text-slate-600">Nên có một cuốn <b>sổ giấy và cây bút</b> bên cạnh để ghi lại các mẹo vặt khi học cho dễ nhớ.</p>
+                </div>
+                <div class="md:col-span-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm text-center">
+                    <div class="text-4xl mb-3">🕒</div>
+                    <h3 class="font-bold text-xl mb-2 text-slate-800">5. Tự ôn thong thả</h3>
+                    <p class="text-base text-slate-600">Sau lớp học, chỉ cần ôn lại <b>15-20 phút mỗi ngày</b>. Mệt thì nghỉ, không cần vội vàng.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-slate-50 px-4">
+        <div class="max-w-5xl mx-auto">
+            <h3 class="text-2xl font-bold text-slate-900 mb-8 flex items-center gap-3">
+                <span class="text-3xl">💳</span> 6. Về chi phí sử dụng AI
+            </h3>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white">
+                <table class="w-full text-left text-base text-slate-600">
+                    <thead class="bg-slate-100 text-slate-800 font-bold uppercase text-sm tracking-wider">
+                        <tr>
+                            <th scope="col" class="px-6 py-4 rounded-tl-2xl">Công cụ</th>
+                            <th scope="col" class="px-6 py-4">Chế độ Miễn phí</th>
+                            <th scope="col" class="px-6 py-4 rounded-tr-2xl">Ghi chú cho Hưu trí</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-6 py-4 font-bold text-slate-900 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-green-500"></span> ChatGPT</td>
+                            <td class="px-6 py-4 font-medium text-emerald-600">Miễn phí tính năng Giọng nói & Nhận diện ảnh</td>
+                            <td class="px-6 py-4 italic text-slate-500">Nên cài trên Điện thoại ngay. Hoàn toàn đủ dùng.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-6 py-4 font-bold text-slate-900 flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-500"></span> Gemini</td>
+                            <td class="px-6 py-4 font-medium text-emerald-600">Miễn phí hoàn toàn</td>
+                            <td class="px-6 py-4 italic text-slate-500">Dùng trên máy tính (chung với tài khoản Gmail).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-6 flex bg-emerald-50 p-6 rounded-xl border border-emerald-200 shadow-sm">
+                <div class="flex items-center gap-4">
+                    <div class="text-4xl">💰</div>
+                    <div>
+                        <span class="block font-bold text-emerald-900 text-xl mb-1">Tin vui: Chi phí là 0 Đồng!</span>
+                        <p class="text-emerald-700 text-lg">Với nhu cầu tra cứu, trò chuyện và tổng hợp y văn thông thường, cô chú <b>không cần mua bất kỳ gói trả phí nào</b>. Bản miễn phí của ChatGPT và Gemini đã quá thông minh và dư sức phục vụ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-900 text-white px-4 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="flex-1 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-teal-500/20 text-teal-400 rounded-lg text-sm font-bold uppercase tracking-widest border border-teal-500/30">Mẹo Chuyên Gia</div>
+                    <h2 class="text-3xl md:text-4xl font-bold leading-tight">Giải pháp "Thiết bị đôi" <br>tránh mỏi mắt</h2>
+                    <p class="text-slate-300 text-xl leading-relaxed">Việc bật nhiều cửa sổ trên 1 màn hình có thể gây rối và đau mắt. Giải pháp dễ nhất cho cô chú là kết hợp Điện thoại và Máy tính bảng/Laptop.</p>
+                    
+                    <div class="space-y-6 pt-4">
+                        <div class="bg-slate-800/80 p-6 rounded-xl border border-slate-600 shadow-lg">
+                            <h4 class="font-bold text-teal-300 text-xl mb-3 flex items-center gap-3"><span class="text-2xl">📱 + 💻</span> Phối hợp nhịp nhàng</h4>
+                            <p class="text-lg text-slate-300 mb-4">Cách làm đơn giản nhất không cần học phím tắt:</p>
+                            <ul class="space-y-3 text-base text-slate-400">
+                                <li class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-blue-400"></span> <b>Màn hình lớn (Laptop/iPad):</b> Mở các bài báo y khoa, Dược thư, hoặc file văn bản cỡ chữ lớn để dễ đọc.</li>
+                                <li class="flex items-center gap-3"><span class="w-3 h-3 rounded-full bg-green-400"></span> <b>Điện thoại cầm tay:</b> Mở ứng dụng ChatGPT. Bật chế độ "Tai nghe" (Voice) để nói chuyện, hỏi han trực tiếp về nội dung đang đọc trên máy tính.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-1 w-full max-w-lg">
+                    <div class="bg-slate-800 p-4 rounded-2xl flex gap-6 items-center justify-center h-80 shadow-2xl shadow-teal-900/40 border border-slate-700">
+                        <!-- Laptop Mockup -->
+                        <div class="w-64 h-48 bg-slate-700 rounded-lg border-4 border-slate-600 flex flex-col items-center justify-center p-4 relative">
+                            <div class="absolute bottom-[-16px] w-72 h-4 bg-slate-500 rounded-b-lg"></div>
+                            <div class="text-4xl mb-2">📰</div>
+                            <span class="text-sm font-bold text-slate-300 uppercase">Màn hình đọc chữ to</span>
+                            <div class="mt-4 w-full space-y-2 opacity-50">
+                                <div class="h-2 bg-slate-400 rounded w-full"></div>
+                                <div class="h-2 bg-slate-400 rounded w-5/6"></div>
+                                <div class="h-2 bg-slate-400 rounded w-4/5"></div>
+                            </div>
+                        </div>
+                        <div class="text-slate-500 text-3xl font-bold">+</div>
+                        <!-- Phone Mockup -->
+                        <div class="w-24 h-48 bg-teal-900/60 rounded-3xl border-4 border-slate-600 flex flex-col items-center justify-center p-2 relative shadow-[0_0_20px_rgba(20,184,166,0.3)]">
+                            <div class="w-8 h-1 bg-slate-600 rounded-full absolute top-2"></div>
+                            <div class="text-3xl mb-2 animate-bounce">🎙️</div>
+                            <span class="text-[10px] text-center font-bold text-teal-300 uppercase leading-tight">Nói chuyện<br>với AI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="safety" class="py-20 px-4 bg-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center mb-12">
+                <div class="w-20 h-20 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6 animate-pulse">⚠️</div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">An toàn Dữ liệu & "Tật Đãng Trí" của AI</h2>
+                <p class="text-rose-600 font-semibold mt-4 text-xl">Rất quan trọng! Kính mong cô chú đọc kỹ trước khi sử dụng.</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Data Safety -->
+                <div class="warning-stripes rounded-[2rem] p-1 shadow-lg border border-rose-100">
+                    <div class="bg-white rounded-[1.9rem] p-8 h-full">
+                        <h3 class="text-2xl font-bold text-rose-700 mb-6 border-b border-rose-100 pb-4">1. Tuyệt đối bảo mật thông tin cá nhân</h3>
+                        <p class="text-lg text-slate-700 mb-6">Mọi thứ cô chú gõ hay nói trên AI công cộng (như ChatGPT, Gemini) đều được lưu lại. Vì vậy, để bảo vệ bản thân và gia đình:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <ul class="space-y-4 text-slate-700 text-lg">
+                                <li class="flex items-start gap-3"><span class="text-rose-500 font-bold mt-0.5 text-xl">✕</span> KHÔNG đọc họ tên thật, ngày tháng năm sinh, địa chỉ nhà.</li>
+                                <li class="flex items-start gap-3"><span class="text-rose-500 font-bold mt-0.5 text-xl">✕</span> KHÔNG đọc số CCCD, mã số thẻ BHYT.</li>
+                            </ul>
+                            <ul class="space-y-4 text-slate-700 text-lg">
+                                <li class="flex items-start gap-3"><span class="text-rose-500 font-bold mt-0.5 text-xl">✕</span> Khi chụp ảnh toa thuốc hoặc giấy xét nghiệm nhờ AI đọc, hãy <b>che tên và thông tin bệnh viện</b> đi.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hallucination -->
+                <div class="bg-amber-50 rounded-[2rem] p-8 border border-amber-200 shadow-md">
+                    <h3 class="text-2xl font-bold text-amber-800 mb-4">2. AI thỉnh thoảng cũng "Đãng trí" và nói dối</h3>
+                    <p class="text-slate-800 mb-6 text-lg">Trí tuệ nhân tạo học từ hàng tỷ văn bản, nhưng nó <b>không phải là bác sĩ</b>. Thỉnh thoảng nó tự tin nói ra một thông tin sai lệch hoàn toàn (hiện tượng này gọi là AI Ảo giác).</p>
+                    
+                    <div class="bg-white rounded-xl p-6 border border-amber-200 shadow-sm">
+                        <ul class="space-y-5 text-slate-800 text-lg font-medium">
+                            <li class="flex items-start gap-4">
+                                <div class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center font-bold shrink-0 mt-0.5 text-xl">!</div>
+                                <p><b>Nguyên tắc vàng:</b> Luôn dùng kinh nghiệm chuyên môn hàng chục năm của cô chú để đánh giá lại kết quả. Thấy lạ là phải tra sách lại ngay.</p>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0 mt-0.5 text-xl">🔍</div>
+                                <p>Không tự ý thay đổi liều lượng thuốc đang uống của bản thân chỉ vì "AI bảo thế" mà không hỏi ý kiến bác sĩ điều trị.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="py-24 bg-slate-50 px-4 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="bg-indigo-100 text-indigo-800 px-5 py-2 rounded-full text-sm font-bold uppercase tracking-widest">Ma trận Ứng dụng</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mt-6 text-slate-900">4 Tiện Ích Cốt Lõi Cho Tuổi Hưu</h2>
+                <p class="text-slate-600 mt-6 text-xl max-w-3xl mx-auto leading-relaxed">Không cần làm những dự án đao to búa lớn. Đây là 4 cách AI phục vụ trực tiếp cho niềm vui và sức khỏe của cô chú mỗi ngày.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Card 1: Chăm sóc gia đình -->
+                <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-200 flex flex-col h-full hover:shadow-xl transition-shadow relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full -z-0"></div>
+                    <div class="relative z-10 flex-1 flex flex-col">
+                        <div class="flex items-center gap-5 mb-6">
+                            <div class="w-16 h-16 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-emerald-200 shrink-0">💊</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900">Trợ lý Sức khỏe Gia đình</h3>
+                                <p class="text-emerald-600 font-medium text-base">Hỗ trợ tra cứu nhanh & Phân tích</p>
+                            </div>
+                        </div>
+                        <div class="flex-1 space-y-4">
+                            <div class="bg-emerald-50/70 p-6 rounded-2xl border border-emerald-100">
+                                <ul class="space-y-4 text-lg text-slate-700">
+                                    <li><span class="font-bold text-emerald-800">Đọc Xét Nghiệm:</span> Chụp ảnh tờ kết quả máu, nước tiểu... AI sẽ giải thích các chỉ số đang cao/thấp có ý nghĩa gì bằng từ ngữ cực kỳ dễ hiểu.</li>
+                                    <li><span class="font-bold text-emerald-800">Tra tương tác thuốc:</span> Khi người nhà phải uống cùng lúc 5-7 loại thuốc, hỏi AI xem có tương tác bất lợi nào để lưu ý bác sĩ.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex gap-2">
+                            <span class="px-3 py-1.5 bg-slate-100 text-slate-600 rounded-lg text-sm font-bold">Dùng: ChatGPT (Chụp ảnh)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Cập nhật Y khoa -->
+                <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-200 flex flex-col h-full hover:shadow-xl transition-shadow relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-full -z-0"></div>
+                    <div class="relative z-10 flex-1 flex flex-col">
+                        <div class="flex items-center gap-5 mb-6">
+                            <div class="w-16 h-16 bg-blue-500 text-white rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-blue-200 shrink-0">📚</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900">Nghiên cứu & Cập nhật</h3>
+                                <p class="text-blue-600 font-medium text-base">Giữ vững phong độ chuyên môn</p>
+                            </div>
+                        </div>
+                        <div class="flex-1 space-y-4">
+                            <div class="bg-blue-50/70 p-6 rounded-2xl border border-blue-100">
+                                <ul class="space-y-4 text-lg text-slate-700">
+                                    <li><span class="font-bold text-blue-800">Dịch tài liệu ngoại:</span> Copy một đoạn phác đồ tiếng Anh/Pháp mới ra mắt, AI dịch sang tiếng Việt chuyên ngành trong 3 giây.</li>
+                                    <li><span class="font-bold text-blue-800">Tóm tắt sách dày:</span> Đưa một file PDF hướng dẫn điều trị vài trăm trang vào AI, yêu cầu "Tóm tắt những điểm thay đổi quan trọng nhất năm 2026".</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex gap-2">
+                            <span class="px-3 py-1.5 bg-slate-100 text-slate-600 rounded-lg text-sm font-bold">Dùng: Gemini / NotebookLM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Viết Hồi ký -->
+                <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-200 flex flex-col h-full hover:shadow-xl transition-shadow relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-amber-50 rounded-bl-full -z-0"></div>
+                    <div class="relative z-10 flex-1 flex flex-col">
+                        <div class="flex items-center gap-5 mb-6">
+                            <div class="w-16 h-16 bg-amber-500 text-white rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-amber-200 shrink-0">✍️</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900">Người Truyền Lửa</h3>
+                                <p class="text-amber-600 font-medium text-base">Lưu giữ kinh nghiệm & Viết sách</p>
+                            </div>
+                        </div>
+                        <div class="flex-1 space-y-4">
+                            <div class="bg-amber-50/70 p-6 rounded-2xl border border-amber-100">
+                                <ul class="space-y-4 text-lg text-slate-700">
+                                    <li><span class="font-bold text-amber-800">Soạn hồi ký bằng Giọng nói:</span> Cô chú chỉ cần nhắm mắt lại, "kể" chuyện đời nghề cho ChatGPT nghe. Nó sẽ tự động sắp xếp ý, sửa lỗi chính tả và viết thành văn bản hoàn chỉnh.</li>
+                                    <li><span class="font-bold text-amber-800">Tạo Case Study:</span> Đúc kết các ca bệnh hay ngày xưa để làm tài liệu truyền đạt lại cho con cháu hoặc Dược sĩ trẻ.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex gap-2">
+                            <span class="px-3 py-1.5 bg-slate-100 text-slate-600 rounded-lg text-sm font-bold">Dùng: ChatGPT Voice</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Giải trí & Đời sống -->
+                <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-200 flex flex-col h-full hover:shadow-xl transition-shadow relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-bl-full -z-0"></div>
+                    <div class="relative z-10 flex-1 flex flex-col">
+                        <div class="flex items-center gap-5 mb-6">
+                            <div class="w-16 h-16 bg-purple-500 text-white rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-purple-200 shrink-0">🌴</div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-900">Trợ lý Đời sống</h3>
+                                <p class="text-purple-600 font-medium text-base">Giải trí & Du lịch</p>
+                            </div>
+                        </div>
+                        <div class="flex-1 space-y-4">
+                            <div class="bg-purple-50/70 p-6 rounded-2xl border border-purple-100">
+                                <ul class="space-y-4 text-lg text-slate-700">
+                                    <li><span class="font-bold text-purple-800">Bầu bạn trò chuyện:</span> Những lúc rảnh rỗi, có thể mở ChatGPT Voice để thảo luận về lịch sử, triết học, nghệ thuật, hoặc yêu cầu nó làm một bài thơ.</li>
+                                    <li><span class="font-bold text-purple-800">Lịch trình Du lịch:</span> "Lập cho tôi kế hoạch đi du lịch Kyoto Nhật Bản 5 ngày dành cho người lớn tuổi, ưu tiên đi lại ít, ăn uống thanh đạm".</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex gap-2">
+                            <span class="px-3 py-1.5 bg-slate-100 text-slate-600 rounded-lg text-sm font-bold">Dùng: ChatGPT / Gemini</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white px-4 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="bg-teal-100 text-teal-800 px-5 py-2 rounded-full text-sm font-bold uppercase tracking-widest">Lịch Trình Chi Tiết</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mt-6 text-slate-900">Cấu Trúc Lớp Học "Cầm Tay Chỉ Việc"</h2>
+                <p class="text-slate-600 mt-6 text-xl max-w-3xl mx-auto leading-relaxed">Chương trình được thiết kế đặc biệt kết hợp giữa học trực tuyến thoải mái và thực hành trực tiếp chu đáo, giúp cô chú không lo thao tác sai hay "tụt hậu".</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Online -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 md:p-10 rounded-[2rem] border border-blue-100 relative overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-blue-500 text-white rounded-2xl flex items-center justify-center text-3xl mb-8 shadow-lg shadow-blue-200">💻</div>
+                    <span class="absolute top-10 right-10 text-blue-900/10 font-extrabold text-5xl">01 Buổi</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Lý thuyết Trực tuyến</h3>
+                    <p class="text-blue-700 font-bold text-xl mb-6">Giảng viên: Thầy Tuấn Anh</p>
+                    <ul class="space-y-5 text-slate-700 text-lg">
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 font-bold mt-1 text-xl">✓</span> 
+                            <span><b>Ngồi tại nhà thảnh thơi:</b> Cô chú chỉ cần pha một ấm trà, mở máy tính hoặc iPad lên là có thể nghe giảng.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-blue-500 font-bold mt-1 text-xl">✓</span> 
+                            <span><b>Nắm bắt tinh hoa:</b> Hiểu nguyên lý hoạt động của AI, cách đặt câu hỏi và cách AI giúp ích cho sức khỏe tuổi hưu.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Offline -->
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-8 md:p-10 rounded-[2rem] border border-emerald-100 relative overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="w-16 h-16 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-3xl mb-8 shadow-lg shadow-emerald-200">🤝</div>
+                    <span class="absolute top-10 right-10 text-emerald-900/10 font-extrabold text-5xl">02 Buổi</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-slate-900 mb-2">Thực hành Trực tiếp</h3>
+                    <p class="text-emerald-700 font-bold text-xl mb-6">Hướng dẫn: Đội ngũ Trợ giảng</p>
+                    <ul class="space-y-5 text-slate-700 text-lg">
+                        <li class="flex items-start gap-3">
+                            <span class="text-emerald-500 font-bold mt-1 text-xl">✓</span> 
+                            <span><b>Cầm tay chỉ việc:</b> Trợ giảng sẽ ngồi cạnh, hướng dẫn cô chú cài đặt ứng dụng, bấm từng nút không lo ấn nhầm.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-emerald-500 font-bold mt-1 text-xl">✓</span> 
+                            <span><b>Thực hành tại chỗ:</b> Tập dùng giọng nói nói chuyện với AI, tập chụp ảnh toa thuốc và được giải đáp thắc mắc ngay lập tức.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-slate-50 px-4 border-t border-slate-200">
+        <div class="max-w-4xl mx-auto">
+            <h3 class="text-2xl font-bold text-slate-800 mb-6 flex items-center justify-center gap-3">
+                <span class="text-3xl">✨</span> Khuyến nghị tham khảo thêm
+            </h3>
+            <div class="bg-white p-8 rounded-[2rem] border border-slate-200 shadow-sm text-left flex flex-col md:flex-row items-center md:items-start gap-6">
+                <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center text-3xl shrink-0 shadow-inner">✍️</div>
+                <div>
+                    <h4 class="font-bold text-2xl text-slate-900 mb-3">Claude AI</h4>
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        Khi cô chú đã quen dùng 3 công cụ chính ở trên và muốn <b>viết một cuốn hồi ký dài</b>, hoặc viết bài đăng Facebook với văn phong cực kỳ tình cảm, mượt mà như con người, cô chú có thể tìm hiểu thêm công cụ tên là Claude. Đây là một AI nổi tiếng với khả năng "bắt chước" giọng văn xuất sắc.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="starter-kit" class="py-20 px-4 max-w-4xl mx-auto">
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-10 md:p-14 rounded-[3rem] shadow-2xl relative overflow-hidden">
+            <div class="text-center mb-10 relative z-10">
+                <h2 class="text-3xl md:text-4xl font-extrabold mb-4 text-teal-400">✅ 3 Bước Chuẩn Bị Nhẹ Nhàng</h2>
+                <p class="text-slate-300 text-xl">Không cần làm gì phức tạp, cô chú chỉ cần hoàn thành 3 việc nhỏ này trước buổi học:</p>
+            </div>
+
+            <div class="space-y-6 max-w-3xl mx-auto relative z-10">
+                <label class="flex items-start gap-5 p-5 bg-white/5 hover:bg-white/10 transition rounded-2xl cursor-pointer border border-white/10 group">
+                    <input type="checkbox" class="w-8 h-8 rounded border-slate-500 text-teal-500 bg-transparent shrink-0 mt-1">
+                    <span class="font-medium text-xl leading-relaxed">
+                        <b>Bước 1:</b> <a href="https://chatgpt.com/" target="_blank" class="text-teal-300 underline underline-offset-4 font-bold hover:text-teal-100 transition-colors">Nhấn vào đây để tải / mở App ChatGPT</a> (ứng dụng có biểu tượng hình bông hoa xoắn màu trắng, nền đen).
+                    </span>
+                </label>
+                <label class="flex items-start gap-5 p-5 bg-white/5 hover:bg-white/10 transition rounded-2xl cursor-pointer border border-white/10 group">
+                    <input type="checkbox" class="w-8 h-8 rounded border-slate-500 text-teal-500 bg-transparent shrink-0 mt-1">
+                    <span class="font-medium text-xl leading-relaxed">
+                        <b>Bước 2:</b> Chuẩn bị email. <a href="https://accounts.google.com/" target="_blank" class="text-teal-300 underline underline-offset-4 font-bold hover:text-teal-100 transition-colors">Nhấn vào đây để Đăng nhập Gmail</a> có sẵn trên máy để sẵn sàng tạo tài khoản AI.
+                    </span>
+                </label>
+                <label class="flex items-start gap-5 p-5 bg-white/5 hover:bg-white/10 transition rounded-2xl cursor-pointer border border-white/10 group">
+                    <input type="checkbox" class="w-8 h-8 rounded border-slate-500 text-teal-500 bg-transparent shrink-0 mt-1">
+                    <span class="font-medium text-xl leading-relaxed">
+                        <b>Bước 3:</b> Vào ứng dụng ChatGPT, tìm nút có hình "Chiếc Micro" hoặc "Tai Nghe", bấm vào và nói thử: <i>"Xin chào, tôi là Dược sĩ mới nghỉ hưu"</i>.
+                    </span>
+                </label>
+            </div>
+            
+            <div class="mt-10 text-center relative z-10">
+                <p class="text-teal-300 text-lg font-medium italic">Hẹn gặp lại cô/chú/anh/chị trong lớp học sắp tới!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center text-slate-500 text-sm tracking-widest uppercase font-bold border-t border-slate-200">
+        © 2026 Chuyển Đổi Số Ngành Dược | Tài liệu dành cho Hưu trí
+    </footer>
+
+    <script>
+        // Chart: The 20/80 Rule adapted for Seniors
+        const mindsetCtx = document.getElementById('mindsetChart').getContext('2d');
+        new Chart(mindsetCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Thiết bị/Máy móc (20%)', 'Kinh nghiệm Lâm sàng & Cởi mở (80%)'],
+                datasets: [{
+                    data: [20, 80],
+                    backgroundColor: ['#cbd5e1', '#0d9488'],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { 
+                        enabled: true,
+                        bodyFont: { size: 16 },
+                        padding: 12
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
